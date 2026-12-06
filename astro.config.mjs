@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// TODO: đổi thành domain thật khi đã mua (ví dụ https://msang.dev)
+// Đổi thành domain riêng khi đã mua
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://msang-portfolio.vercel.app',
 });

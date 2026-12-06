@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../components/T.astro';
+import { profile, webProjects, gameProjects, toolbox } from '../data/site';
+---
+<Base
+  home
+  title="Nguyễn Minh Sang (MSang) · Web Developer & Game Designer"
+  description="Portfolio của Nguyễn Minh Sang (MSang): web developer và game designer. Dự án, cách làm việc và thông tin liên hệ."
+>
+  <!-- № 00 HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="life" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="kicker mono"><b>№ 00</b> &nbsp;·&nbsp; {profile.roles.en}</p>
+      <h1 id="hero-title">
+        <T
+          vi={`<span class="line"><span>Mình làm web <span class="mark mark-blue">chạy bền</span>,</span></span><span class="line"><span>và thiết kế game <span class="mark mark-pink">chơi cuốn</span>.</span></span>`}
+          en={`<span class="line"><span>I build web that <span class="mark mark-blue">holds up</span>,</span></span><span class="line"><span>and design games that <span class="mark mark-pink">pull you in</span>.</span></span>`}
+        />
+      </h1>
+      <T
+        as="p"
+        class="lede"
+        vi={`Mình là <strong>Nguyễn Minh Sang</strong>, hay MSang. Ở mảng web, mình thích những bài toán khó nằm sau một nút bấm đơn giản, kiểu hai người cùng bấm đặt một sân trong cùng một giây. Ở mảng game, mình nghĩ về luật chơi, nhịp độ và cảm giác của người cầm tay cầm.`}
+        en={`I'm <strong>Nguyen Minh Sang</strong>, or MSang. On the web side, I like the hard problems hiding behind a simple button, like two people booking the same court in the same second. On the game side, I think about rules, pacing and how it feels to hold the controller.`}
+      />
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work"><T vi="Xem dự án" en="See the work" /> <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="hero-meta">
+        <div>
+          <dt><T vi="Đang tìm" en="Looking for" /></dt>
+          <dd class="status"><span class="dot dot-live" aria-hidden="true"></span><T vi={profile.lookingFor.vi} en={profile.lookingFor.en} /></dd>
+        </div>
+        <div>
+          <dt><T vi="Đang học" en="Studying" /></dt>
+          <dd><T vi={profile.school.vi} en={profile.school.en} /></dd>
+        </div>
+        <div>
+          <dt><T vi="Nơi ở" en="Based in" /></dt>
+          <dd><T vi={profile.location.vi} en={profile.location.en} /></dd>
+        </div>
+      </dl>
+    </div>
+    <p class="hint mono" aria-hidden="true">
+      <T vi="<kbd>rê chuột</kbd> để vẽ · Conway's Game of Life" en="<kbd>move cursor</kbd> to draw · Conway's Game of Life" />
+    </p>
+  </section>
+
+  <!-- № 01 WORK -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker mono"><b>№ 01</b> &nbsp;·&nbsp; <T vi="Dự án" en="Work" /></p>
+        <h2 id="work-title"><T vi="Những thứ mình đã làm ra" en="Things I've made" /></h2>
+        <T as="p" vi="Mỗi dự án có trang riêng kể bài toán, cách giải và cả những chỗ chưa làm xong." en="Each project has its own page covering the problem, the approach, and what's still unfinished." />
+      </div>
+
+      {webProjects.map((p) => (
+        <article class="project" aria-labelledby={`p-${p.slug}`}>
+          <div>
+            <div class="project-top">
+              <span class="project-index">{p.index} / WEB</span>
+              <span class="chip"><span class="dot" aria-hidden="true"></span><T vi={p.status.vi} en={p.status.en} /></span>
+            </div>
+            <h3 id={`p-${p.slug}`}>{p.name}</h3>
+            <T as="p" class="kind" vi={p.kind.vi} en={p.kind.en} />
+            <T as="p" class="summary" vi={p.summary.vi} en={p.summary.en} />
+            <div class="stats">
+              {p.stats.map((s) => (
+                <div><strong>{s.value}</strong><T vi={s.label.vi} en={s.label.en} /></div>
+              ))}
+            </div>
+            <p class="stack">{p.stack.map((s) => <span>{s}</span>)}</p>
+            <div class="project-links">
+              {p.caseStudy && <a class="btn btn-primary" href={p.caseStudy}><T vi="Đọc case study" en="Read case study" /> <span class="arrow" aria-hidden="true">→</span></a>}
+              {p.source && <a class="btn" href={p.source} target="_blank" rel="noreferrer">Source <span class="arrow" aria-hidden="true">↗</span></a>}
+              {p.demo && <a class="btn" href={p.demo} target="_blank" rel="noreferrer">Demo <span class="arrow" aria-hidden="true">↗</span></a>}
+            </div>
+          </div>
+
+          {p.slug === 'sporthub' && (
+            <figure class="minimap" aria-label="Sơ đồ kiến trúc SportHub">
+              <span class="cap"><T vi="Sơ đồ kiến trúc" en="Architecture" /></span>
+              <div class="mm-row mm-1"><div class="tile t-ink">Next.js web</div></div>
+              <div class="mm-link" aria-hidden="true"></div>
+              <div class="mm-row mm-1"><div class="tile t-ink">API Gateway · JWT · rate limit</div></div>
+              <div class="mm-link" aria-hidden="true"></div>
+              <div class="mm-row mm-3">
+                <div class="tile t-blue">identity</div>
+                <div class="tile t-blue">facility</div>
+                <div class="tile t-blue">schedule</div>
+                <div class="tile t-violet">booking</div>
+                <div class="tile t-pink">payment</div>
+                <div class="tile t-pink">transfer</div>
+              </div>
+              <div class="mm-link" aria-hidden="true"></div>
+              <div class="mm-row mm-4">
+                <div class="tile t-blue">Postgres ×6</div>
+                <div class="tile t-violet">RabbitMQ</div>
+                <div class="tile t-pink">Redis</div>
+                <div class="tile t-blue">MinIO</div>
+              </div>
+            </figure>
+          )}
+        </article>
+      ))}
+
+      <div class="subhead">
+        <span class="project-index">02 / GAME</span>
+        <h3><T vi="Game design" en="Game design" /></h3>
+      </div>
+      {gameProjects.length === 0 ? (
+        <div class="slot-empty">
+          <div class="slot-icon" aria-hidden="true">+</div>
+          <T
+            as="p"
+            vi="<strong>Ô trống đang chờ đồ.</strong> Mình đang viết lại tài liệu thiết kế cho các dự án game. Sắp lên."
+            en="<strong>Empty inventory slot.</strong> I'm rewriting the design docs for my game projects. Coming soon."
+          />
+        </div>
+      ) : (
+        gameProjects.map((p) => (
+          <article class="project" aria-labelledby={`p-${p.slug}`} style="box-shadow: 6px 6px 0 var(--pink)">
+            <div>
+              <div class="project-top">
+                <span class="project-index">{p.index} / GAME</span>
+                <span class="chip"><span class="dot" aria-hidden="true"></span><T vi={p.status.vi} en={p.status.en} /></span>
+              </div>
+              <h3 id={`p-${p.slug}`}>{p.name}</h3>
+              <T as="p" class="kind" vi={p.kind.vi} en={p.kind.en} />
+              <T as="p" class="summary" vi={p.summary.vi} en={p.summary.en} />
+              <p class="stack">{p.stack.map((s) => <span>{s}</span>)}</p>
+              <div class="project-links">
+                {p.caseStudy && <a class="btn btn-primary" href={p.caseStudy}><T vi="Đọc case study" en="Read case study" /> <span class="arrow" aria-hidden="true">→</span></a>}
+                {p.demo && <a class="btn" href={p.demo} target="_blank" rel="noreferrer"><T vi="Chơi thử" en="Play" /> <span class="arrow" aria-hidden="true">↗</span></a>}
+                {p.source && <a class="btn" href={p.source} target="_blank" rel="noreferrer">Source <span class="arrow" aria-hidden="true">↗</span></a>}
+              </div>
+            </div>
+          </article>
+        ))
+      )}
+    </div>
+  </section>
+
+  <!-- № 02 ABOUT -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker mono"><b>№ 02</b> &nbsp;·&nbsp; <T vi="Giới thiệu" en="About" /></p>
+        <h2 id="about-title"><T vi="Hai việc, một cách nghĩ" en="Two crafts, one way of thinking" /></h2>
+        <T as="p" vi="Web và game nghe khác nhau, nhưng cả hai đều là thiết kế một hệ thống có luật, rồi xem con người thật tương tác với nó ra sao." en="Web and games sound different, but both are about designing a system with rules, then watching real people interact with it." />
+      </div>
+      <div class="split">
+        <div class="mode mode-web">
+          <span class="tag">Mode / Web</span>
+          <T as="h3" vi="Bắt đầu từ thứ không được phép sai" en="Start from what must never break" />
+          <T as="p" vi="Trước khi vẽ giao diện, mình hỏi: dữ liệu nào phải luôn đúng? Hai lượt đặt không được trùng giờ, tổng tiền không được lệch một đồng. Ràng buộc đó nằm ở database, rồi mới tới API và UI." en="Before drawing any UI, I ask: what data must always be correct? Two bookings can never overlap, a total can never be off by one đồng. Those rules live in the database first, then the API, then the UI." />
+          <ul>
+            <T as="li" vi="Kiến trúc service, hàng đợi sự kiện, Docker" en="Service architecture, event queues, Docker" />
+            <T as="li" vi="Xử lý đồng thời, idempotency, thanh toán" en="Concurrency, idempotency, payments" />
+            <T as="li" vi="Viết test trước khi tin vào code" en="Writing tests before trusting the code" />
+          </ul>
+        </div>
+        <div class="mode mode-game">
+          <span class="tag">Mode / Game</span>
+          <T as="h3" vi="Bắt đầu từ cảm giác người chơi" en="Start from how it should feel" />
+          <T as="p" vi="Mình thiết kế ngược: người chơi cần cảm thấy gì ở phút đầu tiên, ở lần thua thứ ba? Từ đó mới chọn cơ chế, con số và nhịp độ, rồi playtest để biết mình đoán sai ở đâu." en="I design backwards: what should the player feel in the first minute, or on their third loss? Mechanics, numbers and pacing come after that, then playtesting shows where I guessed wrong." />
+          <ul>
+            <T as="li" vi="Thiết kế luật chơi và vòng lặp gameplay" en="Rules and core gameplay loops" />
+            <T as="li" vi="Cân bằng chỉ số, nhịp độ, độ khó" en="Balancing numbers, pacing, difficulty" />
+            <T as="li" vi="Viết tài liệu thiết kế (GDD) và playtest" en="Design docs (GDD) and playtesting" />
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- № 03 TOOLBOX -->
+  <section class="section" id="toolbox" aria-labelledby="toolbox-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker mono"><b>№ 03</b> &nbsp;·&nbsp; <T vi="Công cụ" en="Toolbox" /></p>
+        <h2 id="toolbox-title"><T vi="Thứ mình đã thật sự dùng" en="What I've actually shipped with" /></h2>
+        <T as="p" vi="Chỉ liệt kê những gì đã có trong dự án ở trên, không liệt kê cho đủ." en="Only what appears in the projects above. Not a list for the sake of a list." />
+      </div>
+      <dl class="toolbox">
+        {toolbox.map((g) => (
+          <div>
+            <dt><T vi={g.group.vi} en={g.group.en} /></dt>
+            <dd>{g.items.map((i) => <span>{i}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- № 04 CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="kicker mono"><b>№ 04</b> &nbsp;·&nbsp; <T vi="Liên hệ" en="Contact" /></p>
+      <h2 id="contact-title" class="contact-big" style="margin-top: 22px">
+        <T vi={`Cùng làm <span class="mark mark-violet">gì đó</span> nhé?`} en={`Let's make <span class="mark mark-violet">something</span>.`} />
+      </h2>
+      <div class="contact-list">
+        {profile.email && (
+          <button class="contact-row" type="button" id="copy-email" data-email={profile.email}>
+            <span class="k">Email</span>
+            <span class="v">{profile.email}</span>
+            <span class="a" data-copy-label><T vi="bấm để copy" en="click to copy" /></span>
+          </button>
+        )}
+        <a class="contact-row" href={profile.github} target="_blank" rel="noreferrer">
+          <span class="k">GitHub</span>
+          <span class="v">@minhsangcoder</span>
+          <span class="a">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initLife } from '../scripts/life';
+    const c = document.getElementById('life') as HTMLCanvasElement | null;
+    if (c) initLife(c);
+
+    const copyBtn = document.getElementById('copy-email');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email ?? '';
+      const label = copyBtn.querySelector('[data-copy-label]') as HTMLElement | null;
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) {
+          const prev = label.innerHTML;
+          label.innerHTML = document.documentElement.dataset.lang === 'en' ? 'copied ✓' : 'đã copy ✓';
+          setTimeout(() => (label.innerHTML = prev), 1600);
+        }
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  </script>
+</Base>

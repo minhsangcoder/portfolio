@@ -1,0 +1,11 @@
+---
+// Hiển thị cả hai ngôn ngữ; CSS ẩn bản không được chọn (không nháy chữ khi tải trang).
+interface Props {
+  vi: string;
+  en: string;
+  as?: string;
+  class?: string;
+}
+const { vi, en, as: Tag = 'span', class: cls = '' } = Astro.props;
+---
+<Tag lang="vi" class:list={['i18n', cls]} set:html={vi} /><Tag lang="en" class:list={['i18n', cls]} set:html={en} />

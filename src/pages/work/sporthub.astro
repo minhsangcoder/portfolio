@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+
+const repo = 'https://github.com/minhsangcoder/sport-court-booking-system';
+---
+<Base
+  title="SportHub · Case study · MSang"
+  description="SportHub: nền tảng đặt sân thể thao theo kiến trúc microservices (Spring Boot, Next.js, PostgreSQL). Cách chống đặt trùng, tính giá theo khung giờ và chuyển nhượng lượt đặt."
+>
+  <header class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="/#work">← <T vi="Tất cả dự án" en="All work" /></a>
+      <p class="kicker mono" style="margin-top: 36px"><b>01 / WEB</b> &nbsp;·&nbsp; Case study</p>
+      <h1>SportHub</h1>
+      <T
+        as="p"
+        class="lede"
+        vi="Nền tảng đặt sân thể thao cho cầu lông, pickleball, tennis, bóng đá, bóng bàn. Người chơi đặt sân, chủ sân quản lý lịch và giá, nhân viên vận hành tại quầy. Đồ án chuyên ngành, làm trong khoảng 2 tháng (09–10/2026)."
+        en="A sports court booking platform for badminton, pickleball, tennis, football and table tennis. Players book, owners manage schedules and pricing, staff run the front desk. A capstone project built over about two months (Sep–Oct 2026)."
+      />
+      <div class="hero-actions">
+        <a class="btn" href={repo} target="_blank" rel="noreferrer">Source <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="cs-facts">
+        <div><dt><T vi="Vai trò" en="Role" /></dt><dd><T vi="Kiến trúc, Frontend, Backend, test" en="Architecture, frontend, backend, testing" /></dd></div>
+        <div><dt><T vi="Nhóm" en="Team" /></dt><dd><T vi="2 người" en="2 people" /></dd></div>
+        <div><dt>Stack</dt><dd>Spring Boot · Next.js · PostgreSQL</dd></div>
+        <div><dt><T vi="Trạng thái" en="Status" /></dt><dd><T vi="Chạy local, chưa deploy" en="Runs locally, not deployed" /></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap cs-body">
+    <nav class="toc" aria-label="Mục lục">
+      <a href="#problem">01 <T vi="Bài toán" en="Problem" /></a>
+      <a href="#role">02 <T vi="Mình làm gì" en="My part" /></a>
+      <a href="#arch">03 <T vi="Kiến trúc" en="Architecture" /></a>
+      <a href="#hard">04 <T vi="Phần khó" en="Hard parts" /></a>
+      <a href="#numbers">05 <T vi="Con số" en="Numbers" /></a>
+      <a href="#gaps">06 <T vi="Chưa làm được" en="What's missing" /></a>
+    </nav>
+
+    <article class="prose">
+      <section id="problem">
+        <h2><span class="n">01</span><T vi="Bài toán" en="The problem" /></h2>
+        <T as="p"
+          vi="Đặt sân hiện nay chủ yếu qua tin nhắn và cuộc gọi: hỏi giờ trống, chuyển khoản, chụp màn hình xác nhận. Đặt theo nhóm còn phải tự tính chia tiền. Ai bận đột xuất thì sân đã trả tiền bị bỏ trống."
+          en="Most court bookings still happen over chat and phone calls: ask what's free, transfer money, send a screenshot. Group bookings mean splitting the bill by hand. If someone can't make it, a paid slot just sits empty."
+        />
+        <T as="p"
+          vi="SportHub gom tất cả vào một hệ thống, thêm hai thứ mà các ứng dụng hiện có ít làm: <strong>đặt nhóm có chia tiền</strong> và <strong>chuyển nhượng lượt đặt</strong> cho người khác."
+          en="SportHub puts all of that in one system and adds two things existing apps rarely do: <strong>group bookings with split payments</strong> and <strong>reselling a booking</strong> to someone else."
+        />
+      </section>
+
+      <section id="role">
+        <h2><span class="n">02</span><T vi="Phần mình làm" en="My part" /></h2>
+        <T as="p"
+          vi="Nhóm 2 người. Bạn cùng nhóm phụ trách phân tích nghiệp vụ, đặc tả use case, tài liệu UI/UX và kiểm thử nghiệp vụ. Mình phụ trách phần kỹ thuật:"
+          en="A team of two. My teammate owned requirements, use case specs, UI/UX documentation and functional testing. I owned the engineering side:"
+        />
+        <ul>
+          <T as="li" vi="Thiết kế kiến trúc microservices, môi trường PostgreSQL và Docker" en="Designed the microservice architecture, PostgreSQL setup and Docker environment" />
+          <T as="li" vi="Viết cả frontend (Next.js) lẫn backend (Spring Boot): xác thực, tìm và đặt sân, tính giá, thanh toán, quản lý cơ sở, quản trị, chia chi phí, chuyển nhượng" en="Wrote both frontend (Next.js) and backend (Spring Boot): auth, search and booking, pricing, payments, facility management, admin, cost splitting, transfers" />
+          <T as="li" vi="Tích hợp thanh toán QR, viết test tự động, sửa lỗi và đóng gói" en="Integrated QR payments, wrote automated tests, fixed bugs and packaged the system" />
+        </ul>
+      </section>
+
+      <section id="arch">
+        <h2><span class="n">03</span><T vi="Kiến trúc" en="Architecture" /></h2>
+        <T as="p"
+          vi="Trình duyệt gọi route handler <code>/api/v1/*</code> của Next.js, request đi qua API Gateway (xác thực JWT, gắn Correlation-Id, rate limit lệnh giữ chỗ bằng Redis) rồi tới 6 service. Mỗi service có database PostgreSQL riêng và trao đổi sự kiện qua RabbitMQ theo mẫu <strong>transactional outbox</strong>. Toàn hệ thống là 12 container."
+          en="The browser calls Next.js route handlers at <code>/api/v1/*</code>. Requests pass through an API Gateway (JWT auth, Correlation-Id, Redis rate limit on holds) to 6 services. Each service owns its own PostgreSQL database, and they exchange events over RabbitMQ using the <strong>transactional outbox</strong> pattern. The whole system is 12 containers."
+        />
+        <T as="p"
+          vi="Lý do tách service: tài khoản, lịch giá, đặt sân và tiền thay đổi với tốc độ khác nhau và có yêu cầu bảo mật khác nhau. Ví dụ, webhook thanh toán bị lỗi sẽ không kéo sập chức năng tìm sân."
+          en="Why split: accounts, pricing, bookings and money change at different speeds and have different security needs. A failing payment webhook shouldn't take down court search."
+        />
+        <div class="callout">
+          <T
+            vi="Nhìn lại, với quy mô đồ án thì một modular monolith có lẽ đủ và dễ deploy hơn nhiều. Microservices dạy mình nhiều thứ, nhưng cũng là lý do dự án chưa lên mạng được."
+            en="In hindsight, a modular monolith would probably have been enough at this scale, and far easier to deploy. Microservices taught me a lot, but they're also why the project isn't online yet."
+          />
+        </div>
+      </section>
+
+      <section id="hard">
+        <h2><span class="n">04</span><T vi="Những phần khó" en="The hard parts" /></h2>
+
+        <T as="h3" vi="Hai người bấm đặt cùng một sân trong cùng một giây" en="Two people booking the same court in the same second" />
+        <T as="p"
+          vi="Kiểm tra slot trống chỉ là ảnh chụp tại thời điểm đọc, không chống được đặt trùng. Mình dùng ba lớp, lớp sau là chốt chặn khi lớp trước bị vượt qua: <strong>advisory lock</strong> theo người dùng và theo sân; <strong>kiểm tra lại dưới khóa</strong> (hết hạn hold cũ, báo giá lại); và cuối cùng là <strong>ràng buộc của PostgreSQL</strong> từ chối mọi khoảng giờ giao nhau:"
+          en="Checking availability is only a snapshot, so it can't prevent double booking. I used three layers, each a backstop for the one before: an <strong>advisory lock</strong> per user and per court; a <strong>re-check under the lock</strong> (expire old holds, re-quote the price); and finally a <strong>PostgreSQL constraint</strong> that rejects any overlapping time range:"
+        />
+        <pre><code><span class="k">ALTER TABLE</span> slot_reservations
+  <span class="k">ADD CONSTRAINT</span> no_overlap
+  <span class="k">EXCLUDE USING</span> gist (
+    court_id <span class="k">WITH</span> =,
+    tstzrange(starts_at, ends_at, <span class="s">'[)'</span>) <span class="k">WITH</span> &amp;&amp;
+  ) <span class="k">WHERE</span> (state <span class="k">IN</span> (<span class="s">'HOLD'</span>, <span class="s">'BOOKED'</span>));</code></pre>
+        <T as="p"
+          vi="Mỗi request giữ chỗ còn mang <code>Idempotency-Key</code>: mất mạng rồi bấm lại sẽ nhận lại đúng hold cũ, không tạo thêm hold thứ hai."
+          en="Every hold request also carries an <code>Idempotency-Key</code>: if the connection drops and the user taps again, they get the same hold back instead of a second one."
+        />
+
+        <T as="h3" vi="Tính giá theo khung giờ mà không lệch một đồng" en="Time-based pricing that's never off by one đồng" />
+        <T as="p"
+          vi="Chủ sân có thể khai báo nhiều bảng giá chồng nhau (giờ thường, cao điểm, cuối tuần, ngày lễ, theo loại sân). Một lượt đặt có thể vắt qua nhiều bảng. Engine cắt khoảng thời gian tại mọi mốc đổi giá, chọn bảng giá thắng theo độ ưu tiên, giữ tiền từng đoạn ở dạng <strong>phân số</strong>, quy đồng bằng BCNN và chỉ làm tròn <strong>đúng một lần</strong>. Phần dư được chia lại theo phương pháp phần dư lớn nhất, nên tổng các đoạn luôn bằng tổng tiền."
+          en="Owners can define overlapping price rules (regular, peak, weekend, holiday, per court type). One booking can span several of them. The engine splits the range at every price boundary, picks the winning rule by priority, keeps each piece as a <strong>fraction</strong>, brings them to a common denominator and rounds <strong>exactly once</strong>. Leftover đồng are distributed by largest remainder, so the pieces always sum to the total."
+        />
+        <T as="p"
+          vi="Báo giá kèm mã băm theo phiên bản bảng giá. Nếu chủ sân đổi giá trong lúc khách đang xem, server tính lại và từ chối giữ chỗ với giá cũ."
+          en="Each quote carries a hash of the pricing version. If the owner changes prices while a player is looking, the server re-quotes and refuses a hold at the stale price."
+        />
+
+        <T as="h3" vi="Chuyển nhượng lượt đặt: quyền dùng sân chỉ đổi chủ đúng một lần" en="Booking transfers: ownership changes hands exactly once" />
+        <T as="p"
+          vi="Người bán A đăng tin, người mua B mở phiên mua 5 phút và chuyển tiền thẳng cho A qua QR. Khi A xác nhận đã nhận tiền, một transaction đổi người giữ lượt đặt và <strong>tăng phiên bản mã check-in</strong>, nên mã QR cũ của A lập tức vô hiệu. Nếu lệnh xác nhận và lệnh hủy đến cùng lúc, khóa chính của bảng quyết định đảm bảo chỉ một lệnh thắng."
+          en="Seller A lists the booking, buyer B opens a 5-minute purchase session and pays A directly by QR. When A confirms receipt, one transaction swaps the holder and <strong>bumps the check-in code version</strong>, so A's old QR code stops working immediately. If a confirm and a cancel race each other, a primary key on the decision table guarantees only one wins."
+        />
+        <T as="p"
+          vi="Giữ chỗ tối đa 10 phút. Người bỏ giữ chỗ 3 lần liên tiếp trong 1 giờ bị khóa 30 phút, để không ai ôm slot rồi bỏ."
+          en="Holds last at most 10 minutes. Abandoning 3 holds in a row within an hour triggers a 30-minute cooldown, so nobody can squat on slots."
+        />
+      </section>
+
+      <section id="numbers">
+        <h2><span class="n">05</span><T vi="Con số" en="Numbers" /></h2>
+        <T as="p"
+          vi="2.858 test case: unit (JUnit 5), integration với PostgreSQL thật qua Testcontainers, test frontend và contract test OpenAPI. 2.457 pass, 0 fail, 401 được bỏ qua có chủ đích. 86 migration Flyway trên 6 database."
+          en="2,858 test cases: unit (JUnit 5), integration against real PostgreSQL via Testcontainers, frontend tests and OpenAPI contract tests. 2,457 pass, 0 fail, 401 intentionally skipped. 86 Flyway migrations across 6 databases."
+        />
+        <T as="p"
+          vi="Một đợt tối ưu hiệu năng, đo trước và sau trên cùng bản build production và cùng dữ liệu:"
+          en="One performance pass, measured before and after on the same production build and dataset:"
+        />
+        <div class="numbers">
+          <div><T vi="API tìm sân, p95 (dữ liệu lớn)" en="Court search API, p95 (large dataset)" /><span class="from">293 → 139 ms</span><span class="to">−52%</span></div>
+          <div><T vi="API báo cáo, p95" en="Reports API, p95" /><span class="from">60 → 22 ms</span><span class="to">−64%</span></div>
+          <div><T vi="JS tải lần đầu, trang Staff" en="Initial JS, staff page" /><span class="from">303 → 202 KB</span><span class="to">−33%</span></div>
+          <div><T vi="Ảnh + font, trang chủ" en="Images + fonts, home page" /><span class="from">4.910 → 356 KB</span><span class="to">−93%</span></div>
+        </div>
+        <T as="p"
+          vi="Thời gian hiển thị nội dung chính chỉ giảm 0–6%, chưa đạt mục tiêu 20%. Nút thắt nằm ở chỗ khác so với dung lượng tải."
+          en="Time to main content only improved 0–6%, short of the 20% target. The bottleneck is somewhere other than payload size."
+        />
+      </section>
+
+      <section id="gaps">
+        <h2><span class="n">06</span><T vi="Chưa làm được" en="What's missing" /></h2>
+        <ul>
+          <T as="li" vi="Module cho thuê dụng cụ và dịch vụ đi kèm mới dừng ở thiết kế." en="Equipment rental and add-on services are still design-only." />
+          <T as="li" vi="Chưa deploy: 12 container vượt khả năng của các gói hosting miễn phí. Hiện chạy bằng Docker Compose trên máy." en="Not deployed: 12 containers exceed what free hosting tiers allow. It currently runs with Docker Compose locally." />
+          <T as="li" vi="Mới kiểm thử với dữ liệu demo, chưa có người dùng thật." en="Only tested with demo data, no real users yet." />
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={repo} target="_blank" rel="noreferrer"><T vi="Xem source trên GitHub" en="View source on GitHub" /> <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/#work"><T vi="Quay lại" en="Back" /></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import T from '../components/T.astro';
+import { profile } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+const base = home ? '' : '/';
+---
+<!doctype html>
+<html lang="vi" data-lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap&subset=vietnamese"
+    />
+    <script is:inline>
+      (function () {
+        var l = localStorage.getItem('lang');
+        if (l !== 'vi' && l !== 'en') l = (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+        document.documentElement.dataset.lang = l;
+        document.documentElement.lang = l;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main"><T vi="Bỏ qua tới nội dung" en="Skip to content" /></a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand mono" href="/" aria-label="MSang, trang chủ">{profile.handle}<span class="caret" aria-hidden="true"></span></a>
+        <nav class="nav" aria-label="Main">
+          <a href={`${base}#work`}><T vi="Dự án" en="Work" /></a>
+          <a href={`${base}#about`}><T vi="Giới thiệu" en="About" /></a>
+          <a href={`${base}#toolbox`}><T vi="Công cụ" en="Toolbox" /></a>
+          <a href={`${base}#contact`}><T vi="Liên hệ" en="Contact" /></a>
+        </nav>
+        <button class="lang mono" type="button" id="lang-toggle" aria-label="Đổi ngôn ngữ / Switch language">
+          <span data-l="vi">VI</span><span data-l="en">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner mono">
+        <span>© 2026 {profile.name}</span>
+        <span><T vi="Viết bằng Astro · không cookie, không tracking" en="Built with Astro · no cookies, no tracking" /></span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('lang-toggle');
+      btn?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.lang === 'vi' ? 'en' : 'vi';
+        root.dataset.lang = next;
+        root.lang = next;
+        localStorage.setItem('lang', next);
+      });
+    </script>
+  </body>
+</html>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import T from '../components/T.astro';
 import { profile } from '../data/site';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -74,5 +75,6 @@ const base = home ? '' : '/';
         localStorage.setItem('lang', next);
       });
     </script>
+    <SpeedInsights />
   </body>
 </html>

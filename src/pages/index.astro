@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
-import { profile, webProjects, gameProjects, toolbox } from '../data/site';
+import { profile, webProjects, gameProjects, toolbox, experience } from '../data/site';
 ---
 <Base
   home
@@ -31,8 +31,8 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
       </div>
       <dl class="hero-meta">
         <div>
-          <dt><T vi="Đang tìm" en="Looking for" /></dt>
-          <dd class="status"><span class="dot dot-live" aria-hidden="true"></span><T vi={profile.lookingFor.vi} en={profile.lookingFor.en} /></dd>
+          <dt><T vi="Hiện tại" en="Currently" /></dt>
+          <dd class="status"><span class="dot dot-live" aria-hidden="true"></span><T vi={profile.current.vi} en={profile.current.en} /></dd>
         </div>
         <div>
           <dt><T vi="Đang học" en="Studying" /></dt>
@@ -145,11 +145,38 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
     </div>
   </section>
 
-  <!-- № 02 ABOUT -->
+  <!-- № 02 EXPERIENCE -->
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker mono"><b>№ 02</b> &nbsp;·&nbsp; <T vi="Kinh nghiệm" en="Experience" /></p>
+        <h2 id="exp-title"><T vi="Nơi mình đang làm" en="Where I work" /></h2>
+      </div>
+      <ol class="timeline">
+        {experience.map((j) => (
+          <li class="job">
+            <div class="job-when mono">
+              <span class="job-period"><span class="dot dot-live" aria-hidden="true"></span><T vi={j.period.vi} en={j.period.en} /></span>
+              <T vi={j.place.vi} en={j.place.en} />
+            </div>
+            <div>
+              <T as="h3" vi={j.company.vi} en={j.company.en} />
+              <T as="p" class="job-role" vi={j.role.vi} en={j.role.en} />
+              {j.highlights.length > 0 && (
+                <ul>{j.highlights.map((h) => <T as="li" vi={h.vi} en={h.en} />)}</ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- № 03 ABOUT -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker mono"><b>№ 02</b> &nbsp;·&nbsp; <T vi="Giới thiệu" en="About" /></p>
+        <p class="kicker mono"><b>№ 03</b> &nbsp;·&nbsp; <T vi="Giới thiệu" en="About" /></p>
         <h2 id="about-title"><T vi="Hai việc, một cách nghĩ" en="Two crafts, one way of thinking" /></h2>
         <T as="p" vi="Web và game nghe khác nhau, nhưng cả hai đều là thiết kế một hệ thống có luật, rồi xem con người thật tương tác với nó ra sao." en="Web and games sound different, but both are about designing a system with rules, then watching real people interact with it." />
       </div>
@@ -178,11 +205,11 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
     </div>
   </section>
 
-  <!-- № 03 TOOLBOX -->
+  <!-- № 04 TOOLBOX -->
   <section class="section" id="toolbox" aria-labelledby="toolbox-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker mono"><b>№ 03</b> &nbsp;·&nbsp; <T vi="Công cụ" en="Toolbox" /></p>
+        <p class="kicker mono"><b>№ 04</b> &nbsp;·&nbsp; <T vi="Công cụ" en="Toolbox" /></p>
         <h2 id="toolbox-title"><T vi="Thứ mình đã thật sự dùng" en="What I've actually shipped with" /></h2>
         <T as="p" vi="Chỉ liệt kê những gì đã có trong dự án ở trên, không liệt kê cho đủ." en="Only what appears in the projects above. Not a list for the sake of a list." />
       </div>
@@ -197,10 +224,10 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
     </div>
   </section>
 
-  <!-- № 04 CONTACT -->
+  <!-- № 05 CONTACT -->
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <p class="kicker mono"><b>№ 04</b> &nbsp;·&nbsp; <T vi="Liên hệ" en="Contact" /></p>
+      <p class="kicker mono"><b>№ 05</b> &nbsp;·&nbsp; <T vi="Liên hệ" en="Contact" /></p>
       <h2 id="contact-title" class="contact-big" style="margin-top: 22px">
         <T vi={`Cùng làm <span class="mark mark-violet">gì đó</span> nhé?`} en={`Let's make <span class="mark mark-violet">something</span>.`} />
       </h2>
@@ -217,6 +244,18 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
           <span class="v">@minhsangcoder</span>
           <span class="a">↗</span>
         </a>
+        <a class="contact-row" href={profile.facebook.url} target="_blank" rel="noreferrer">
+          <span class="k">Facebook</span>
+          <span class="v">{profile.facebook.label}</span>
+          <span class="a">↗</span>
+        </a>
+        {profile.zalo && (
+          <button class="contact-row" type="button" id="zalo" data-z={profile.zalo}>
+            <span class="k">Zalo</span>
+            <span class="v"><T vi="Nhắn tin qua Zalo" en="Message me on Zalo" /></span>
+            <span class="a">↗</span>
+          </button>
+        )}
       </div>
     </div>
   </section>
@@ -240,6 +279,13 @@ import { profile, webProjects, gameProjects, toolbox } from '../data/site';
       } catch {
         window.location.href = `mailto:${email}`;
       }
+    });
+
+    // Số Zalo chỉ được giải mã khi người dùng bấm, nên không nằm sẵn trong HTML.
+    const zaloBtn = document.getElementById('zalo');
+    zaloBtn?.addEventListener('click', () => {
+      const z = zaloBtn.dataset.z;
+      if (z) window.open(`https://zalo.me/${atob(z)}`, '_blank', 'noopener');
     });
   </script>
 </Base>

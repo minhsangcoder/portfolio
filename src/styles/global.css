@@ -231,6 +231,16 @@ a:hover > .arrow { transform: translateX(3px); }
 .mode-web li::before { background: var(--blue); }
 .mode-game li::before { background: var(--pink); }
 
+/* ============ Experience ============ */
+.timeline { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.job-when { display: grid; gap: 6px; align-content: start; font-size: .8rem; color: var(--muted); }
+.job-period { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+.job h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; }
+.job-role { margin-top: 6px; color: var(--blue-ink); font-weight: 500; }
+.job ul { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); }
+.job li + li { margin-top: 6px; }
+
 /* ============ Toolbox ============ */
 .toolbox { border-top: 1.5px solid var(--ink); }
 .toolbox > div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -305,7 +315,7 @@ button.contact-row { width: 100%; background: none; border: 0; border-bottom: 1p
   .section-head .kicker, .section-head h2, .section-head p:not(.kicker) { grid-column: 1; grid-row: auto; }
   .project { grid-template-columns: 1fr; padding: 24px; gap: 32px; box-shadow: 4px 4px 0 var(--blue); }
   .split { grid-template-columns: 1fr; }
-  .toolbox > div { grid-template-columns: 1fr; gap: 4px; }
+  .toolbox > div, .job { grid-template-columns: 1fr; gap: 4px; }
   .contact-row { grid-template-columns: 1fr auto; }
   .contact-row .k { grid-column: 1 / -1; }
   .cs-body { grid-template-columns: minmax(0, 1fr); gap: 0; }

@@ -6,16 +6,39 @@ export type L = { vi: string; en: string };
 export const profile = {
   name: 'Nguyễn Minh Sang',
   alias: 'MSang',
-  handle: 'msang',
+  handle: 'MSang',
   roles: { vi: 'Web Developer · Game Designer', en: 'Web Developer · Game Designer' } as L,
   school: { vi: 'Kỹ thuật phần mềm, Đại học Phenikaa (2023–2027)', en: 'Software Engineering, Phenikaa University (2023–2027)' } as L,
   location: { vi: 'Hà Nội, Việt Nam', en: 'Hanoi, Vietnam' } as L,
-  // TODO: xác nhận vị trí bạn đang tìm
-  lookingFor: { vi: 'Thực tập / Fresher Web Developer', en: 'Web Developer internship / fresher role' } as L,
+  current: { vi: 'Thực tập tại Dream Studio Team VN', en: 'Intern at Dream Studio Team VN' } as L,
   github: 'https://github.com/minhsangcoder',
-  // TODO: điền email công khai. Để trống thì dòng email ở phần Liên hệ sẽ bị ẩn.
-  email: '',
+  facebook: { url: 'https://www.facebook.com/minhsang2k5', label: 'minhsang2k5' },
+  // Số Zalo được mã hoá base64 để không hiện ra trong HTML (chống bot quét số).
+  // Đổi số: chạy  btoa('09xxxxxxxx')  trong console trình duyệt rồi dán kết quả vào đây.
+  zalo: 'MDM1NjczNjQxMA==',
+  email: 'minhsangcoder@gmail.com',
 };
+
+export type Job = {
+  company: L;
+  role: L;
+  period: L;
+  place: L;
+  highlights: L[];
+};
+
+export const experience: Job[] = [
+  {
+    company: { vi: 'Công ty TNHH Dream Studio Team VN', en: 'Dream Studio Team VN Co., Ltd.' },
+    // TODO: điền đúng vị trí thực tập, ví dụ "Thực tập sinh Web Developer"
+    role: { vi: 'Thực tập sinh', en: 'Intern' },
+    // TODO: thêm tháng bắt đầu, ví dụ "11/2026 – nay"
+    period: { vi: 'Hiện tại', en: 'Present' },
+    place: { vi: 'Cà Mau, Việt Nam', en: 'Ca Mau, Vietnam' },
+    // TODO: thêm 2–4 việc cụ thể bạn đã làm ở đây
+    highlights: [],
+  },
+];
 
 export type Project = {
   slug: string;

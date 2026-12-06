@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import T from '../components/T.astro';
 import { profile } from '../data/site';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -35,6 +37,7 @@ const base = home ? '' : '/';
         document.documentElement.lang = l;
       })();
     </script>
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main"><T vi="Bỏ qua tới nội dung" en="Skip to content" /></a>
@@ -74,5 +77,6 @@ const base = home ? '' : '/';
         localStorage.setItem('lang', next);
       });
     </script>
+    <SpeedInsights />
   </body>
 </html>

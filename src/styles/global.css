@@ -169,6 +169,7 @@ a:hover > .arrow { transform: translateX(3px); }
   padding: 36px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--paper);
   box-shadow: 6px 6px 0 var(--blue);
 }
+.project + .project { margin-top: 40px; }
 .project-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .project-index { font-family: var(--font-mono); font-size: .8rem; color: var(--blue-ink); }
 .project h3 { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.7rem); letter-spacing: -0.03em; line-height: 1; margin-top: 18px; }
@@ -187,6 +188,7 @@ a:hover > .arrow { transform: translateX(3px); }
 .minimap .cap { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .mm-row { display: grid; gap: 8px; }
 .mm-1 { grid-template-columns: 1fr; }
+.mm-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mm-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mm-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile {
@@ -245,7 +247,7 @@ a:hover > .arrow { transform: translateX(3px); }
 .toolbox { border-top: 1.5px solid var(--ink); }
 .toolbox > div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .toolbox dt { font-weight: 600; }
-.toolbox dd { font-family: var(--font-mono); font-size: .9rem; color: var(--ink-2); }
+.toolbox dd { display: flex; flex-wrap: wrap; font-family: var(--font-mono); font-size: .9rem; color: var(--ink-2); }
 .toolbox dd span:not(:last-child)::after { content: '  ·  '; white-space: pre; color: var(--violet); }
 
 /* ============ Contact ============ */
